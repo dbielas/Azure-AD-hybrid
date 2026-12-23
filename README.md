@@ -1,5 +1,7 @@
 # Enterprise Hybrid Cloud, Security Operations & Landing Zone Architecture
 
+[![Bicep IaC Validate](https://github.com/dbielas/Azure-AD-hybrid/actions/workflows/bicep-validate.yml/badge.svg)](https://github.com/dbielas/Azure-AD-hybrid/actions/workflows/bicep-validate.yml)
+
 > **Architectural Overview:** Design, deployment, security hardening, and operational validation of an enterprise hybrid cloud landing zone. This infrastructure bridges an on-premises **Windows Server 2025 Tier-0 environment** to **Microsoft Entra ID** and **Microsoft Azure IaaS** via route-based IPsec VPN, enforcing centralized Layer-4/7 firewall inspection, Azure Arc telemetry pipelines, Sentinel SIEM detection, Just-In-Time identity governance, policy-as-code guardrails, and cryptographic BCDR recovery.
 
 ---

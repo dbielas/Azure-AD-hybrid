@@ -39,7 +39,7 @@ resource fwPolicy 'Microsoft.Network/firewallPolicies@2024-05-01' = {
     sku: {
       tier: 'Standard'
     }
-    threatIntelMode: 'Alert'
+    threatIntelMode: 'Deny'
     insights: {
       isEnabled: true
       retentionDays: 30
@@ -210,7 +210,7 @@ resource azfw 'Microsoft.Network/azureFirewalls@2024-05-01' = {
       name: 'AZFW_VNet'
       tier: 'Standard'
     }
-    threatIntelMode: 'Alert'
+    threatIntelMode: 'Deny'
     firewallPolicy: {
       id: fwPolicy.id
     }
