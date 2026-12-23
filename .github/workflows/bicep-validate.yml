@@ -1,0 +1,39 @@
+name: Bicep IaC Validate
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'iac/**'
+      - '.github/workflows/bicep-validate.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'iac/**'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Build, Lint, and Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and lint Bicep templates
+        run: |
+          az bicep version
+          az bicep build --file iac/main.bicep --outfile iac/main.json
+          az bicep lint --file iac/main.bicep
+          for file in iac/modules/*.bicep; do
+            echo "Linting $file..."
+            az bicep lint --file "$file"
+          done
+
+      - name: Run Checkov security scan on compiled ARM template
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          file: iac/main.json
+          framework: arm
+          soft_fail: true

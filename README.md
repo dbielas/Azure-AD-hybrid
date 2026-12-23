@@ -105,6 +105,7 @@ flowchart TD
 
 ## Architectural Documentation & Automation Assets
 
+* **[Infrastructure as Code (`/iac/`)](./iac/):** Modular Bicep templates (`main.bicep`, networking, Azure Firewall, Sentinel/DCRs, Azure Policy, BCDR) and GitHub Actions CI validation.
 * **[Architecture Design Record (ADR-001)](./Docs/Architecture-Design-Record.md):** Formal engineering decision log detailing constraints, tradeoffs, and production baselines.
 * **[Network Matrix & Hardening Guide](./Docs/Network-Matrix-and-Hardening.md):** Comprehensive port matrix, routing rules, and crypto configuration.
 * **[Security & Identity Controls Matrix](./Docs/Security-and-Identity-Controls.md):** Mapping of administrative controls, ACL delegations, and audit configurations.
