@@ -128,7 +128,7 @@ resource dcrSentinelSecurityEvents 'Microsoft.Insights/dataCollectionRules@2023-
 }
 
 resource rulePrivilegedGroup 'Microsoft.SecurityInsights/alertRules@2024-03-01' = {
-  parent: law
+  scope: law
   name: guid(law.id, 'hybrid-ad-privileged-group')
   kind: 'Scheduled'
   dependsOn: [
@@ -160,7 +160,7 @@ SecurityEvent
 }
 
 resource ruleEntraFailedSignin 'Microsoft.SecurityInsights/alertRules@2024-03-01' = {
-  parent: law
+  scope: law
   name: guid(law.id, 'entra-failed-signin')
   kind: 'Scheduled'
   dependsOn: [
@@ -189,7 +189,7 @@ SigninLogs
 }
 
 resource ruleOnPremBruteForce 'Microsoft.SecurityInsights/alertRules@2024-03-01' = {
-  parent: law
+  scope: law
   name: guid(law.id, 'onprem-brute-force')
   kind: 'Scheduled'
   dependsOn: [
@@ -219,7 +219,7 @@ SecurityEvent
 }
 
 resource ruleSyncTampering 'Microsoft.SecurityInsights/alertRules@2024-03-01' = {
-  parent: law
+  scope: law
   name: guid(law.id, 'identity-sync-tampering')
   kind: 'Scheduled'
   dependsOn: [

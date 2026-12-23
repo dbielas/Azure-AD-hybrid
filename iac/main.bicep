@@ -96,6 +96,6 @@ module bcdr './modules/bcdr.bicep' = {
 
 output resourceGroupName string = rg.name
 output workspaceId string = monitoring.outputs.workspaceId
-output firewallPrivateIp string = deployFirewall ? firewall.outputs.firewallPrivateIp : ''
+output firewallPrivateIp string = deployFirewall ? firewall!.outputs.firewallPrivateIp : ''
 output vaultId string = bcdr.outputs.vaultId
 output policyAssignmentId string = policyAssign.outputs.policyAssignmentId
